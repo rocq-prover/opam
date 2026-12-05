@@ -1,0 +1,57 @@
+opam-version: "2.0"
+maintainer: "Pierre.Courtieu@lecnam.net"
+synopsis: "Hypotheses manipulation library"
+
+homepage: "https://github.com/Matafou/LibHyps"
+dev-repo: "git+https://github.com/Matafou/LibHyps.git"
+bug-reports: "https://github.com/Matafou/LibHyps/issues"
+doc: "https://github.com/Matafou/LibHyps/blob/master/Demo/demo.v"
+license: "MIT"
+
+build: [
+  ["./configure.sh"]
+  [make "-j%{jobs}%"]
+]
+
+run-test: [
+  ["./configure.sh"]
+  [make "-j%{jobs}%"]
+  [make "tests"]
+]
+
+install: [make "install"]
+
+depends: [
+  "ocaml"
+  "rocq-core" { (>= "9.0" ) | ( = "dev") }
+  "rocq-stdlib"
+]
+
+tags: [
+  "keyword:proof environment manipulation"
+  "keyword:forward reasoning"
+  "keyword:hypothesis naming"
+  "category:Miscellaneous/Coq Tactics Library"
+  "logpath:LibHyps"
+  "date:2026-12-05"
+]
+
+authors: [
+ "Pierre Courtieu"
+]
+
+description: "
+This library defines a set of tactics to manipulate hypothesis
+individually or by group. In particular it allows applying a tactic on
+each hypothesis of a goal, or only on *new* hypothesis after some
+tactic. Examples of manipulations: automatic renaming, subst, revert,
+or any tactic expecting a hypothesis name as argument.
+
+It also provides the especialize tactic to ease forward reasoning by
+instantianting one, several or all premisses of a hypothesis.
+"
+
+url {
+  src: "https://github.com/Matafou/LibHyps/releases/download/5.1.0/LibHyps-5.1.0.tar.gz"
+  checksum: "sha512=3495a8af27e06e741f125606ae28c25b24a22a4deeb3af17bec3f1f840bd95b5e4ca64fd91e031b8590cb4aa0a303edb8891687b1b6a7128ce725b83a8348777"
+}
