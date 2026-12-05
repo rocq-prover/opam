@@ -9,7 +9,7 @@ build: [make "BUILD_COQ=no" "-j%{jobs}%"]
 install: [make "BUILD_COQ=no" "install"]
 depends: [
   "ocaml"
-  "coq" {>= "9.0"}
+  "coq" {>= "9.2"}
 ]
 synopsis: "Library of Univalent Mathematics"
 url {
