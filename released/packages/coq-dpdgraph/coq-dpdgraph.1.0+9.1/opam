@@ -12,12 +12,15 @@ Coq plugin that extracts the dependencies between Coq objects,
 and produces files with dependency information. Includes tools
 to visualize dependency graphs and find unused definitions."""
 
+# Build sequentially: Make_coq.local builds dpd2dot and dpdusage in parallel
+# from the same .ml files, so both ocamlopt runs write the same .cmx files.
+# Fixed upstream by rocq-community/coq-dpdgraph@7a0fba2 (not in this release).
 build: [
-  [make "-j%{jobs}%" "WARN_ERR="]
+  [make "WARN_ERR="]
 ]
 install: [make "install" "BINDIR=%{bin}%"]
 depends: [
-  "coq" {>= "9.1" & < "9.2~"}
+  "coq" {>= "9.1" & < "9.3~"}
   "ocamlgraph" 
 ]
 
