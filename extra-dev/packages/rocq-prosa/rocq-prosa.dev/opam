@@ -2,7 +2,7 @@ opam-version: "2.0"
 synopsis: "A Foundation for Formally Proven Schedulability Analysis"
 description: """Prosa is a repository of definitions and proofs for
 real-time schedulability analysis. Prosa’s distinguishing characteristic
-is that Prosa prioritizes readability over all other concerns to ensure
+is that it prioritizes readability over all other concerns to ensure
 that specifications remain accessible to readers without a background in
 formal proofs. (A background in real-time scheduling is assumed.)"""
 
@@ -10,7 +10,7 @@ homepage: "https://prosa.mpi-sws.org/"
 dev-repo: "git+https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs.git"
 bug-reports: "https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs/issues"
 license: "BSD-2-Clause"
-doc: "https://prosa.mpi-sws.org/releases/v0.6/spec/with-proofs/toc.html"
+doc: "https://prosa.mpi-sws.org/branches/master/pretty/toc.html"
 maintainer: "Björn Brandenburg <bbb@mpi-sws.org>"
 
 
@@ -22,9 +22,10 @@ install: [
 ]
 
 depends: [
-  "rocq-core" {>= "9.0"}
-  "coq-mathcomp-algebra" {>= "2.4"}
-  "coq-mathcomp-zify" {>= "1.5.0"}
+  "conf-python-3" {build}
+  "rocq-core" {(>= "9.2" & < "9.3~") | = "dev"}
+  "coq-mathcomp-algebra" {(>= "2.6" & < "2.7~") | = "dev"}
+  "coq-mathcomp-zify" {>= "1.7.0"}
 ]
 conflicts: [ "coq-prosa" { != version } ]
 
@@ -37,17 +38,7 @@ tags: [
   "logpath:prosa"
 ]
 
-authors: [
-  "Felipe Cerqueira"
-  "Sergey Bozhko"
-  "Björn Brandenburg"
-  "Pierre Roux"
-  "Kimaya Bedarkar"
-  "Marco Maida"
-  "Athul Raj Kollareth"
-  "Sophie Quinton"
-  "Maxime Lesourd"
-]
+authors: ["The MPI-SWS RTS group and contributors"]
 
 url {
   src: "git+https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs.git"
