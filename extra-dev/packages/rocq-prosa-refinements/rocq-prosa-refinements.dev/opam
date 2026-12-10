@@ -18,25 +18,20 @@ install: [
 ]
 
 depends: [
+  "conf-python-3" {build}
   "rocq-prosa" { = version }
   "coq-coqeal" {>= "2.1.0"}
 ]
 
 tags: [
   "keyword:prosa"
-  "keyword:poet"  
+  "keyword:poet"
   "keyword:real-time"
   "keyword:response-time analysis"
-  "keyword:scheduling theory"  
-  "logpath:prosa.refinements"
+  "logpath:prosa.implementation.refinements"
 ]
 
-authors: [
-  "Marco Maida"
-  "Sergey Bozhko"  
-  "Pierre Roux"
-  "Björn Brandenburg"
-]
+authors: ["The MPI-SWS RTS group and contributors"]
 
 url {
   src: "git+https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs.git"

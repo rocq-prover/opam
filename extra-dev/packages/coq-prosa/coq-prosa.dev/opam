@@ -13,7 +13,7 @@ authors: [
 ]
 license: "BSD-2-Clause"
 homepage: "https://prosa.mpi-sws.org/"
-doc: "https://prosa.mpi-sws.org/releases/v0.6/spec/with-proofs/toc.html"
+doc: "https://prosa.mpi-sws.org/branches/master/pretty/toc.html"
 bug-reports: "https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs/issues"
 dev-repo: "git+https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs.git"
 
