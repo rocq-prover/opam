@@ -6,29 +6,11 @@ dev-repo: "git+https://github.com/thery/rocq-text.git"
 bug-reports: "https://github.com/thery/rocq-text/issues"
 license: "LGPL-2.1-only"
 
-synopsis: "Generating text for Rocq: cyp, Markdown proofs checked step by step"
+synopsis: "Proofs written as text, checked step by step in Rocq"
 description: """
-Proofs written as text, read and written by Rocq.  Two opam packages:
-
-- `rocq-prooftext` ([lexicon/](lexicon/README.md),
-  [textformat/](textformat/README.md) and [prooftext/](prooftext/README.md),
-  logical names `Lexicon`, `TextFormat` and `ProofText`): the words of
-  proof texts in ten languages, and the format of proof texts (a proof as
-  a Markdown file, its formulas in Rocq syntax), its reader and writer,
-  the tactics a text may name, the PDF and web page (Typst), the converter
-  between the two styles; and the command `ExtractText foo.`, which
-  writes the proof term of `foo` as a proof text, after *Extracting Text
-  from Proofs* (Coscoy, Kahn, Théry, TLCA 1995) and Y. Coscoy's thesis
-  (2000); tutorial: [prooftext/TUTORIAL.md](prooftext/TUTORIAL.md);
-- `rocq-cyp` ([cyp/](cyp/README.md), logical name `CypV`, and the
-  program `cyp`): reads a proof text and checks it step by step in Rocq,
-  writing it back with ✅ / ❌ on each step, after *Colouring proofs: a
-  lightweight approach to adding formal structure to proofs* (UITP 2003);
-  tutorial: [cyp/TUTORIAL.md](cyp/TUTORIAL.md).
-
-rocq-cyp uses only the text format of rocq-prooftext (textformat/ and
-lexicon/), not its extraction of texts from proofs (a text written by
-prooftext can be checked by cyp: `prooftext/cyprun.sh`)."""
+The program `cyp` checks a proof written as text step by step in Rocq and
+writes it back with ✅ or ❌ on each step, after *Colouring proofs: a
+lightweight approach to adding formal structure to proofs* (UITP 2003)."""
 
 build: [make "-j%{jobs}%" "cyp"]
 install: [make "install" "PART=cyp"]
