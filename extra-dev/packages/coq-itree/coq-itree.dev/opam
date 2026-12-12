@@ -1,27 +1,6 @@
 opam-version: "2.0"
-name: "coq-itree"
-version: "dev"
-maintainer: "Li-yao Xia <lysxia@gmail.com>"
-synopsis: "A Library for Representing Recursive and Impure Programs in Coq"
-
-homepage: "https://github.com/DeepSpec/InteractionTrees"
-dev-repo: "git+https://github.com/DeepSpec/InteractionTrees"
-bug-reports: "https://github.com/DeepSpec/InteractionTrees/issues"
-license: "MIT"
-
-build: [
-  ["dune" "subst"] {pinned}
-  ["dune" "build" "-p" name "-j" jobs]
-  ["dune" "build" "--root=." "-j" jobs] {with-test}
-  ["dune" "runtest" "--root=." "-j" jobs] {with-test}
-]
-
-depends: [
-  "coq" {>= "8.14"}
-  "coq-ext-lib" {>= "0.11.1"}
-  "coq-paco" {>= "4.0.1"}
-  "dune" {>= "2.6" & < "3.24"}
-]
+synopsis: "Library for representing recursive and impure programs with equational reasoning"
+maintainer: ["Li-yao Xia <lysxia@gmail.com>"]
 authors: [
   "Li-yao Xia <lysxia@gmail.com>"
   "Yannick Zakowski <zakowski@seas.upenn.edu>"
@@ -31,8 +10,24 @@ authors: [
   "Steve Zdancewic <stevez@cis.upenn.edu>"
   "Benjamin C. Pierce <bcpierce@cis.upenn.edu>"
 ]
-
-tags: "org:deepspec"
+license: "MIT"
+homepage: "https://github.com/DeepSpec/InteractionTrees"
+bug-reports: "https://github.com/DeepSpec/InteractionTrees/issues"
+dev-repo: "git+https://github.com/DeepSpec/InteractionTrees.git"
+build: [
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs "@install" "@runtest" {with-test}]
+]
+depends: [
+  "dune" {>= "2.6" & < "3.24~"}
+  "coq" {>= "8.14" | = "dev"}
+  "coq-ext-lib" {>= "0.11.1"}
+  "coq-paco" {>= "4.2.1"}
+]
+tags: [
+  "org:deepspec"
+  "logpath:ITree"
+]
 url {
   src: "git+https://github.com/DeepSpec/InteractionTrees"
 }

@@ -16,9 +16,9 @@ build: [
 depends: [
   "dune" {>= "2.6"}
   "coq"
-  "coq-ext-lib"
-  "coq-paco"
-  "coq-itree" {>= "5.0.0"}
+  "coq-ext-lib" {< "0.12.1"}
+  "coq-paco" {< "4.2.1"}
+  "coq-itree" {>= "5.0.0" & < "5.1"}
 ]
 tags: [
   "org:deepspec"

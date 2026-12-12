@@ -15,10 +15,10 @@ build: [
 ]
 depends: [
   "dune" {>= "3.14"}
-  "coq" {>= "8.14"}
+  "coq" {>= "8.14" & < "9.3~"}
   "coq-ext-lib" {>= "0.11.1"}
   "coq-paco" {>= "4.2.1"}
-  "coq-itree" {>= "5.2.1"}
+  "coq-itree" {>= "5.2.1" & < "5.3"}
 ]
 tags: [
   "org:deepspec"
