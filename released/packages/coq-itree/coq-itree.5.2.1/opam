@@ -19,8 +19,8 @@ build: [
   ["dune" "build" "-p" name "-j" jobs "@install" "@runtest" {with-test}]
 ]
 depends: [
-  "dune" {>= "3.14"}
-  "coq" {>= "8.14"}
+  "dune" {>= "3.14" & < "3.24~"}
+  "coq" {>= "8.14" & < "9.3~"}
   "coq-ext-lib" {>= "0.11.1"}
   "coq-paco" {>= "4.2.1"}
 ]
