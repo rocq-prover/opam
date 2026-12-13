@@ -22,13 +22,13 @@ license: "MIT"
 homepage: "https://github.com/QuickChick/QuickChick"
 bug-reports: "https://github.com/QuickChick/QuickChick/issues"
 depends: [
-  "dune" {>= "3.12"}
+  "dune" {>= "3.12" & < "3.24"}
   "ocaml" {>= "4.07"}
   "menhir" {build}
   "cppo" {build & >= "1.6.8"}
-  "coq" {>= "8.15~"}
-  "coq-ext-lib"
-  "coq-mathcomp-ssreflect"
+  "coq" {>= "8.15~" & < "9.2~"}
+  "coq-ext-lib" {< "0.13.2"}
+  "coq-mathcomp-ssreflect" {< "2.5"}
   "coq-simple-io" {>= "1.6.0"}
   "ocamlfind"
   "ocamlbuild"
