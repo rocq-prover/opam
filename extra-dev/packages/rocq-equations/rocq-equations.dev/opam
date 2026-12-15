@@ -17,12 +17,9 @@ tags: [
 homepage: "https://mattam82.github.io/Coq-Equations"
 bug-reports: "https://github.com/mattam82/Coq-Equations/issues"
 depends: [
-  "dune" {>= "3.13"}
+  "dune" {>= "3.21"}
   "ocaml" {>= "4.10.0"}
-  "rocq-runtime" { = "dev" }
-  "rocq-stdlib"
-  "coq-core" # As dune coq lang relies on coq compatibility packages
-  "ppx_optcomp" {build}
+  "rocq-core" {= "dev"}
   "ocaml-lsp-server" {with-dev-setup}
   "odoc" {with-doc}
 ]
@@ -41,7 +38,7 @@ build: [
     "@doc" {with-doc}
   ]
 ]
-dev-repo: "git+https://github.com/mattam82/Coq-Equations.git"
+dev-repo: "git+https://github.com/rocq-prover/equations.git"
 url {
-  src: "git+https://github.com/mattam82/Coq-Equations#main"
+  src: "git+https://github.com/rocq-prover/equations#main"
 }
