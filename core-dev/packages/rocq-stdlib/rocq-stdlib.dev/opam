@@ -23,6 +23,7 @@ bug-reports: "https://github.com/coq/stdlib/issues"
 depends: [
   "rocq-runtime"
   "rocq-core" {>= "9.2" | = "dev"}
+  "rocq-micromega-plugin" {= "dev"}
 ]
 dev-repo: "git+https://github.com/coq/stdlib.git"
 build: [
