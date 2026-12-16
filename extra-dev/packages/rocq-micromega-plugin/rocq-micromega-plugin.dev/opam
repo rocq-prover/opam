@@ -9,15 +9,15 @@ tags: [
   "keyword:micromega"
   "logpath:micromega-plugin"
 ]
-homepage: "https://github.com/rocq-community/micromega-plugin"
-bug-reports: "https://github.com/rocq-community/micromega-plugin/issues"
+homepage: "https://github.com/rocq-prover/micromega-plugin"
+bug-reports: "https://github.com/rocq-prover/micromega-plugin/issues"
 depends: [
   "dune" {>= "3.8" & < "3.24"}
   "ocaml" {>= "4.09.0"}
   "rocq-core" {>= "9.0"}
   "ppx_optcomp"
 ]
-dev-repo: "git+https://github.com/rocq-community/micromega-plugin.git"
+dev-repo: "git+https://github.com/rocq-prover/micromega-plugin.git"
 build: [
   ["dune" "subst"] {dev}
   [
@@ -32,5 +32,5 @@ build: [
   ]
 ]
 url {
-  src: "git+https://github.com/rocq-community/micromega-plugin.git"
+  src: "git+https://github.com/rocq-prover/micromega-plugin.git"
 }
