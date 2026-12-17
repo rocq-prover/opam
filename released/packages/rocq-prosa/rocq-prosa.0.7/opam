@@ -1,0 +1,45 @@
+opam-version: "2.0"
+
+synopsis: "A Foundation for Formally Proven Schedulability Analysis"
+description: """Prosa is a repository of definitions and proofs for
+real-time schedulability analysis. Prosa’s distinguishing characteristic
+is that it prioritizes readability over all other concerns to ensure
+that specifications remain accessible to readers without a background in
+formal proofs. (A background in real-time scheduling is assumed.)"""
+
+homepage: "https://prosa.mpi-sws.org/"
+dev-repo: "git+https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs.git"
+bug-reports: "https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs/issues"
+license: "BSD-2-Clause"
+doc: "https://prosa.mpi-sws.org/releases/v0.7/spec/with-proofs/toc.html"
+maintainer: "Björn Brandenburg <bbb@mpi-sws.org>"
+
+
+build: [
+  [make "-j%{jobs}%"]
+]
+install: [
+    [make "install"]
+]
+
+depends: [
+  "conf-python-3" {build}
+  "rocq-core" {>= "9.2" & < "9.3~"}
+  "coq-mathcomp-algebra" {>= "2.6" & < "2.7~"}
+  "coq-mathcomp-zify" {>= "1.7.0"}
+]
+
+tags: [
+  "keyword:prosa"
+  "keyword:real-time"
+  "keyword:schedulability analysis"
+  "keyword:response-time analysis"
+  "keyword:scheduling theory"
+  "logpath:prosa"
+]
+authors: ["The MPI-SWS RTS group and contributors"]
+
+url {
+  src: "https://prosa.mpi-sws.org/releases/v0.7/prosa-v0.7.tar.bz2"
+  checksum: "sha512=13fb1c93d598598cb8fdae4cda930adba0f57d2056aca9c1232b9bc14e3ffa51fffb6431bd0d8db85bfa3dd882c3689d7e6a057cabb7646fa772c16f87113ef4"
+}

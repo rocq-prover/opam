@@ -1,0 +1,40 @@
+opam-version: "2.0"
+synopsis: "Refinements of Prosa RTAs used by POET"
+description: """Prosa-specific refinements used by POET, a foundational
+response-time analysis (RTA) tool."""
+
+homepage: "https://prosa.mpi-sws.org/poet.html"
+dev-repo: "git+https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs.git"
+bug-reports: "https://gitlab.mpi-sws.org/RT-PROOFS/rt-proofs/issues"
+license: "BSD-2-Clause"
+doc: "https://prosa.mpi-sws.org/releases/v0.7/spec/with-proofs/toc.html"
+maintainer: "Björn Brandenburg <bbb@mpi-sws.org>"
+
+
+build: [
+  [make "-j%{jobs}%" "refinements"]
+]
+install: [
+  [make "install"]
+]
+
+depends: [
+  "conf-python-3" {build}
+  "rocq-prosa" {= "0.7"}
+  "coq-coqeal" {>= "2.1.0"}
+]
+
+tags: [
+  "keyword:prosa"
+  "keyword:poet"
+  "keyword:real-time"
+  "keyword:response-time analysis"
+  "logpath:prosa.implementation.refinements"
+]
+
+authors: ["The MPI-SWS RTS group and contributors"]
+
+url {
+  src: "https://prosa.mpi-sws.org/releases/v0.7/prosa-v0.7.tar.bz2"
+  checksum: "sha512=13fb1c93d598598cb8fdae4cda930adba0f57d2056aca9c1232b9bc14e3ffa51fffb6431bd0d8db85bfa3dd882c3689d7e6a057cabb7646fa772c16f87113ef4"
+}
