@@ -1,0 +1,38 @@
+opam-version: "2.0"
+synopsis: "Coq library for manipulating finiteness, finite choice and decision as used in proof of Kruskal's tree theorem"
+description: """
+   Tools to facilitate proofs of finiteness (ie listability), finite choice principles
+   and finite decidability.
+"""
+maintainer: ["Dominique Larchey-Wendling (https://github.com/DmxLarchey)"]
+authors: "Dominique Larchey-Wendling (https://github.com/DmxLarchey)"
+license: "MPL-2.0"
+homepage: "https://github.com/DmxLarchey/Kruskal-Finite/"
+bug-reports: "https://github.com/DmxLarchey/Kruskal-Finite/issues"
+dev-repo: "git+https://github.com:DmxLarchey/Kruskal-Finite/"
+
+build: [
+  [ make "-j%{jobs}%"]
+]
+install: [
+  [make "install"]
+]
+
+depends: [
+  "rocq-core" {>= "9.2.0" & < "9.4~"}
+  "rocq-stdlib"
+  "coq-kruskal-trees" {>= "2.2"} 
+]
+
+url {
+  src: "https://github.com/DmxLarchey/Kruskal-Finite/releases/download/2.3/Kruskal-Finite-2.3.tar.gz"
+  checksum: [
+    "sha256=697160a464b9dd8526b9b593b5c65415aa49f3ce3f4d74b36b39d5f6251b2cd7"
+  ]
+}
+
+tags: [
+  "category:Computer Science/Data Types and Data Structures"
+  "date:2026-12-17"
+  "logpath:KruskalFinite"
+]
