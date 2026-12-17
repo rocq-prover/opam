@@ -20,7 +20,8 @@ depends: [
   "ocamlfind"
   "rocq-stdlib"
   "rocq-core" {< "9.4" | = "dev"}
-  "coq-ext-lib" {>= "0.10.0"}
+  "rocq-micromega-plugin"
+  "coq-ext-lib" {>= "0.13.2"}
   "ocamlbuild" {with-test & >= "0.9.0"}
   "cppo" {build & >= "1.6.8"}
   "odoc" {with-doc}
