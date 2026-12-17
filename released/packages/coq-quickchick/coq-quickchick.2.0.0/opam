@@ -13,12 +13,12 @@ build: [
   ["dune" "build" "-p" name "-j" jobs "@install" "@runtest" {with-test} "@doc" {with-doc}]
 ]
 depends: [
-  "dune" {>= "2.8"}
+  "dune" {>= "2.8" & < "3.24"}
   "ocaml" {>= "4.07"}
   "menhir" {build}
   "cppo" {build & >= "1.6.8"}
   "coq" {>= "8.15~" & < "8.18"}
-  "coq-ext-lib"
+  "coq-ext-lib" {< "0.12"}
   "coq-mathcomp-ssreflect" {< "2.5.0"}
   "coq-simple-io"
   "ocamlfind"
