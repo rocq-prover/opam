@@ -25,7 +25,7 @@ depends: [
 ]
 
 url {
-  src: "https://github.com/DmxLarchey/Kruskal-Fan/releases/download/2.3/Kruskal-Fan-2.3.tar.gz
+  src: "https://github.com/DmxLarchey/Kruskal-Fan/releases/download/2.3/Kruskal-Fan-2.3.tar.gz"
   checksum: [
     "sha256=6eed028cc566a35e8c84ed90f97ce9db9743f2d5192193048654dd2d61afa6fd"
   ]
