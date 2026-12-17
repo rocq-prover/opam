@@ -18,7 +18,7 @@ install: [
 ]
 
 depends: [
-  "rocq-core" {>= "9.2.0" & < "9.3~"}
+  "rocq-core" {>= "9.2.0" & < "9.4~"}
   "rocq-stdlib"
   "coq-kruskal-trees" {>= "2.0"} 
   "coq-kruskal-finite" {>= "2.0"}
