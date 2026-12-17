@@ -1,0 +1,31 @@
+opam-version: "2.0"
+synopsis: "Extensions to coq-itree"
+maintainer: ["Li-yao Xia <lysxia@gmail.com>"]
+authors: [
+  "Lucas Silver" "Irene Yoon" "Paul He" "Yannick Zakowski" "Steve Zdancewic"
+]
+license: "MIT"
+homepage: "https://github.com/DeepSpec/InteractionTrees"
+bug-reports: "https://github.com/DeepSpec/InteractionTrees/issues"
+dev-repo: "git+https://github.com/DeepSpec/InteractionTrees.git"
+build: [
+  [ "./fixup.sh" ]
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs "@install"]
+]
+depends: [
+  "dune" {>= "3.14" & < "3.24~"}
+  "coq" {>= "8.14" & < "9.4~"}
+  "coq-ext-lib" {>= "0.11.1"}
+  "coq-paco" {>= "4.2.1"}
+  "coq-itree" {>= "5.2.2" & < "5.3"}
+]
+tags: [
+  "org:deepspec"
+  "logpath:ITree"
+  "date:2026-12-13"
+]
+url {
+  http: "https://github.com/DeepSpec/InteractionTrees/archive/5.2.2.tar.gz"
+  checksum: "sha512=24000b2f4c86b5f6eb6206337c188ffb945820c6f282ee35876821faebe45f5c60235f83363ec40c7b61fd42f8636eaf6f1652246fb9574f42a1d9a702a8074d"
+}

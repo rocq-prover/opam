@@ -5,21 +5,24 @@ authors: [
   "Lucas Silver" "Irene Yoon" "Paul He" "Yannick Zakowski" "Steve Zdancewic"
 ]
 license: "MIT"
-tags: ["org:deepspec"]
 homepage: "https://github.com/DeepSpec/InteractionTrees"
 bug-reports: "https://github.com/DeepSpec/InteractionTrees/issues"
-depends: [
-  "dune" {>= "3.14" & < "3.24"}
-  "coq"
-  "coq-ext-lib"
-  "coq-paco"
-  "coq-itree"
-  "odoc" {with-doc}
-]
 dev-repo: "git+https://github.com/DeepSpec/InteractionTrees.git"
 build: [
-  [ "./fixup.sh" ]
-  [ "dune" "build" "-p" name "-j" jobs "@install" ]
+  ["./fixup.sh"]
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs "@install"]
+]
+depends: [
+  "dune" {>= "3.14" & < "3.24~"}
+  "coq" {>= "8.14" | = "dev"}
+  "coq-ext-lib" {>= "0.11.1"}
+  "coq-paco" {>= "4.2.1"}
+  "coq-itree"
+]
+tags: [
+  "org:deepspec"
+  "logpath:ITree"
 ]
 url {
   src: "git+https://github.com/DeepSpec/InteractionTrees"
