@@ -1,0 +1,49 @@
+opam-version: "2.0"
+synopsis: "Wasm formalisation in Rocq"
+description:
+  "Wasm formalisation in Rocq, following the AFP formalisation of Conrad Watt"
+maintainer: ["Xiaojia Rao" "Martin Bodin"]
+authors: [
+  "Martin Bodin" "Philippa Gardner" "Jean Pichon" "Xiaojia Rao" "Conrad Watt"
+]
+license: "MIT"
+homepage: "https://github.com/WasmCert/WasmCert-Coq"
+bug-reports: "https://github.com/WasmCert/WasmCert-Coq/issues"
+depends: [
+  "dune" {>= "3.11"}
+  "coq" {>= "9.0" & < "9.3~"}
+  "coq-compcert" {>= "3.14"}
+  "coq-ext-lib" {>= "0.11.8"}
+  "rocq-mathcomp-ssreflect" {>= "2.4.0" & < "2.7~"}
+  "rocq-parseque" {>= "0.3.1"}
+  "cmdliner" {>= "1.1.0"}
+  "linenoise" {>= "1.4.0"}
+  "mdx" {>= "1.9.0"}
+  "wasm" {>= "2.0.2" & <= "2.0.2"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/WasmCert/WasmCert-Rocq.git"
+url {
+  src: "https://github.com/WasmCert/WasmCert-Rocq/archive/refs/tags/v2.2.2.tar.gz"
+  checksum: "sha256=0fb708a097d38f21d65fd12d627894493fce00dda3a3f3d994716cbfcf37c984"
+}
+tags: [
+  "keyword:WebAssembly"
+  "category:Computer Science/Semantics and Compilation/Semantics"
+  "date:2026-12-17"
+  "logpath:Wasm"
+]
