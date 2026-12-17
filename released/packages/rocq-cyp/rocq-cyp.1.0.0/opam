@@ -1,0 +1,39 @@
+opam-version: "2.0"
+maintainer: "thery@sophia.inria.fr"
+
+homepage: "https://github.com/thery/rocq-text"
+dev-repo: "git+https://github.com/thery/rocq-text.git"
+bug-reports: "https://github.com/thery/rocq-text/issues"
+license: "LGPL-2.1-only"
+
+synopsis: "Proofs written as text, checked step by step in Rocq"
+description: """
+The program `cyp` checks a proof written as text step by step in Rocq and
+writes it back with ✅ or ❌ on each step, after *Colouring proofs: a
+lightweight approach to adding formal structure to proofs* (UITP 2003)."""
+
+build: [make "-j%{jobs}%" "cyp"]
+install: [make "install" "PART=cyp"]
+depends: [
+  "rocq-core" {(>= "9.2")}
+  "dune" {>= "3.0"}
+  "rocq-prooftext" {= version}
+  "rocq-elpi" {(>= "3.7.0")}
+  "rocq-itauto" {(>= "9.2")}
+  "rocq-stdlib" 
+]
+
+tags: [
+  "keyword:proof text"
+  "keyword:natural language"
+  "keyword:Rocq-Elpi"
+  "logpath:CypV"
+]
+authors: [
+  "Laurent Théry"
+]
+
+url {
+  src: "https://github.com/thery/rocq-text/archive/refs/tags/v1.0.0.tar.gz"
+  checksum: "sha512=f96fc83108ea39501650e7141ea5a6f3c4155d5f97c51e36dbc46e3a12d22011cc8be4150e0e711c32387de5a677bbdf4ce381461fe21c9dc5e9bec572783798"
+}
