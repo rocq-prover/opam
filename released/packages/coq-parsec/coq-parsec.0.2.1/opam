@@ -1,0 +1,36 @@
+opam-version: "2.0"
+synopsis: "Monadic parser combinator library in Coq"
+description: "Inspired by Haskell Parsec library."
+maintainer: "Yishuai Li <yishuai.li@pingcap.com>"
+authors: [
+  "Yishuai Li <yishuai@cis.upenn.edu>"
+  "Azzam Althagafi <aazzam@cis.upenn.edu>"
+  "Yao Li <liyao@cis.upenn.edu>"
+  "Li-yao Xia <xialiyao@cis.upenn.edu>"
+  "Benjamin C. Pierce <bcpierce@cis.upenn.edu>"
+]
+license: "BSD-3-Clause"
+tags: [
+  "category:Computer Science/Data Types and Data Structures"
+  "keyword:string"
+  "logpath:Parsec"
+  "date:2026-12-18"
+]
+homepage: "https://github.com/liyishuai/coq-parsec"
+bug-reports: "https://github.com/liyishuai/coq-parsec/issues"
+depends: [
+  "dune" {>= "3.6" & < "3.24~"}
+  "coq" {>= "8.14~"}
+  "coq-ceres" {>= "0.4.0"}
+  "coq-ext-lib" {>= "0.11.3"}
+]
+build: ["dune" "build" "-p" name "-j" jobs]
+dev-repo: "git+https://github.com/liyishuai/coq-parsec.git"
+url {
+  src:
+    "https://github.com/liyishuai/coq-parsec/archive/refs/tags/v0.2.1.tar.gz"
+  checksum: [
+    "md5=22504fc6eccb06ae67559aca90341d75"
+    "sha512=754da73494834c9c73c6a4e0988faf0571c0d077e81d674b96891bbbc6d193de46a37220ebf69a55334e76eb340181699f0ef196f518e09d5be6069f4544cfa0"
+  ]
+}
