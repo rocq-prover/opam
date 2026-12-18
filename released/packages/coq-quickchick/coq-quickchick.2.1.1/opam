@@ -28,7 +28,7 @@ depends: [
   "cppo" {build & >= "1.6.8"}
   "coq" {>= "8.15~" & < "9.2~"}
   "coq-ext-lib" {< "0.13.2"}
-  "coq-mathcomp-ssreflect" {< "2.5"}
+  "coq-mathcomp-ssreflect" {< "2.6"}
   "coq-simple-io" {>= "1.6.0"}
   "ocamlfind"
   "ocamlbuild"
