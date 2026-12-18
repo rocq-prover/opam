@@ -1,0 +1,61 @@
+opam-version: "2.0"
+synopsis: "A Rocq tactic for proving bounds on real-valued expressions automatically (unofficial Rocq 9.3.1 derivative)"
+description: """
+Interval provides tactics for proving bounds on real-valued expressions,
+using interval arithmetic, Taylor models and automatic differentiation.
+
+This package is an UNOFFICIAL derivative of CoqInterval (coq-interval
+4.11.5) for Rocq 9.3.1, published from
+https://github.com/MerkatorBV/rocq-flocq.4.2.3. It is not a release by the
+CoqInterval authors and is not published by Inria. It is based on upstream
+Interval library commit f94b134 (interval-4.11.5). The license remains
+CeCILL-C; copyright and authorship are unchanged (see COPYING in the
+sources).
+
+Compared with coq-interval.4.11.5, it depends on rocq-core instead of
+coq-core (or coq), and on the rocq- named Flocq, Coquelicot, bignums and
+mathcomp-ssreflect packages. The logical library name remains Interval.
+"""
+maintainer: "Jeroen Bloemscheer <jeroen.bloemscheer@merkator.com>"
+homepage: "https://github.com/MerkatorBV/rocq-flocq.4.2.3"
+bug-reports: "https://github.com/MerkatorBV/rocq-flocq.4.2.3/issues"
+dev-repo: "git+https://github.com/MerkatorBV/rocq-flocq.4.2.3.git"
+license: "CeCILL-C"
+build: [
+  ["autoconf"] {dev}
+  ["./configure"]
+  ["./remake" "-j%{jobs}%"]
+]
+install: ["./remake" "install"]
+depends: [
+  "ocaml"
+  "rocq-core" {>= "9.3" & < "9.4~"}
+  "rocq-stdlib" {>= "9.2" & < "9.4~"}
+  "rocq-bignums" {>= "9.0.0"}
+  "rocq-flocq" {>= "4.2.3" & < "4.3~"}
+  "rocq-mathcomp-ssreflect" {>= "2.6" & < "2.7~"}
+  "rocq-coquelicot" {>= "3.4.6" & < "3.5~"}
+  "conf-autoconf" {build & dev}
+  ("conf-g++" {build} | "conf-clang" {build})
+]
+tags: [
+  "keyword:interval arithmetic"
+  "keyword:decision procedure"
+  "keyword:floating-point arithmetic"
+  "keyword:reflexive tactic"
+  "keyword:Taylor models"
+  "category:Mathematics/Real Calculus and Topology"
+  "category:Computer Science/Decision Procedures and Certified Algorithms/Decision procedures"
+  "logpath:Interval"
+  "date:2026-12-18"
+]
+authors: [
+  "Guillaume Melquiond <guillaume.melquiond@inria.fr>"
+  "Érik Martin-Dorel <erik.martin-dorel@irit.fr>"
+  "Pierre Roux <pierre.roux@onera.fr>"
+  "Thomas Sibut-Pinote <thomas.sibut-pinote@inria.fr>"
+]
+url {
+  src: "https://github.com/MerkatorBV/rocq-flocq.4.2.3/releases/download/v4.2.3/rocq-interval-4.11.6.tar.gz"
+  checksum: "sha512=e458fa58fd64007efec16567e519f5ebd3a4c0c907210bcd0f98d94c7dfd4e5abbea6589fa3991ff4f5fe7f0719a8328638631d70604f1e7398a5d1d9654c083"
+}
