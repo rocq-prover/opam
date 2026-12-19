@@ -37,8 +37,8 @@ build: [
 ]
 dev-repo: "git+https://github.com/WasmCert/WasmCert-Coq.git"
 url {
-  src: "https://github.com/WasmCert/WasmCert-Coq/archive/refs/tags/v2.0.1.tar.gz"
-  checksum: "sha256=24e8d079324edb46f06e63662fbd99c61f167504b20316cd9922191db5d01f57"
+  src: "https://github.com/WasmCert/WasmCert-Rocq/archive/refs/tags/v2.0.1.tar.gz"
+  checksum: "sha256=d254bdd1c71339277517f9b71613c20fa432fb26b782e3445e6aec23abc67428"
 }
 tags: [
   "keyword:WebAssembly"
