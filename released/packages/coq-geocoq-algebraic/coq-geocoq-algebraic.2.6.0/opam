@@ -1,0 +1,41 @@
+opam-version: "2.0"
+maintainer:   "Pierre Boutry <boutry@unistra.fr>"
+
+homepage:     "http://geocoq.github.io/GeoCoq/"
+dev-repo:     "git+https://github.com/GeoCoq/GeoCoq.git"
+bug-reports:  "https://github.com/GeoCoq/GeoCoq/issues"
+license:      "LGPL-3.0-only"
+
+synopsis:     "A formalization of foundations of geometry in Coq"
+description:  "This subpackage contains a model of Tarski's axioms and some counter-models."
+
+build:   ["dune" "build" "-p" name "-j" jobs]
+depends: [
+  "coq-geocoq-main"              { = version            }
+  "coq-mathcomp-field"           { >= "2.0~" & < "2.6~" }
+  "coq-mathcomp-algebra-tactics" { >= "1.2.4"           }
+]
+
+tags: [
+  "category:Mathematics/Geometry/General"
+  "keyword:geometry"
+  "keyword:Euclidean geometry"
+  "keyword:hyperbolic geometry"
+  "keyword:foundations"
+  "keyword:Tarski"
+  "keyword:parallel postulates"
+  "keyword:model"
+  "keyword:counter-model"
+  "keyword:Cartesian space"
+  "date:2026-12-22"
+]
+authors: [
+  "Pierre Boutry       <boutry@unistra.fr>"
+  "Cyril Cohen         <cyril.cohen@inria.fr>"
+  "Stéphane Kastenbaum <stephane.kastenbaum@gmail.com>"
+]
+
+url {
+  src: "https://github.com/GeoCoq/GeoCoq/archive/v2.6.0.tar.gz"
+  checksum: "sha256=e679e7ee4421c74d3393b309e45325f7492cc4d8367d827a2dcefc444d67ca73"
+}

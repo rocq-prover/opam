@@ -1,0 +1,33 @@
+opam-version: "2.0"
+maintainer:   "Pierre Boutry <boutry@unistra.fr>"
+
+homepage:     "http://geocoq.github.io/GeoCoq/"
+dev-repo:     "git+https://github.com/GeoCoq/GeoCoq.git"
+bug-reports:  "https://github.com/GeoCoq/GeoCoq/issues"
+license:      "LGPL-3.0-only"
+
+synopsis:     "A formalization of foundations of geometry in Coq"
+description:  "This subpackage contains some tactics to deal with incidence properties."
+
+build:   ["dune" "build" "-p" name "-j" jobs]
+depends: [
+  "dune"               { >= "3.8"           }
+  "coq"                { >= "8.16" & < "9~" }
+]
+
+tags: [
+  "category:Mathematics/Geometry/General"
+  "keyword:geometry"
+  "keyword:automation"
+  "date:2026-12-22"
+]
+authors: [
+  "Pierre Boutry       <boutry@unistra.fr>"
+  "Julien Narboux      <narboux@irif.fr>"
+  "Pascal Schreck      <schreck@unistra.fr>"
+]
+
+url {
+  src: "https://github.com/GeoCoq/GeoCoq/archive/v2.6.0.tar.gz"
+  checksum: "sha256=e679e7ee4421c74d3393b309e45325f7492cc4d8367d827a2dcefc444d67ca73"
+}
