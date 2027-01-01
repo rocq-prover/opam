@@ -1,0 +1,64 @@
+opam-version: "2.0"
+synopsis: "DE-9IM intersection-matrix algebra and integer orientation-determinant bounds (axiom-free)"
+description: """
+A tiny, dependency-free Rocq library of spatial-relation algebra, extracted
+from the NetTopologySuite.Proofs corpus.
+
+Two independent modules, both `Qed`-closed with NO axioms ("Closed under the
+global context") and depending only on Rocq's Stdlib:
+
+  - `DE9IM`: the DE-9IM (Dimensionally Extended 9-Intersection Model) algebra
+    used by OGC/SQL-MM spatial predicates -- dimension values, intersection
+    matrices, named relation patterns (disjoint, intersects, contains, within,
+    covers, ...), pattern matching, and the transpose laws relating a relation
+    to its converse.
+
+  - `RelateIntDetBound`: the 2D orientation determinant over integer
+    coordinates together with proven magnitude/overflow bounds, used to
+    certify the safe-coordinate regime for robust orientation predicates.
+
+Both modules are foundational and self-contained: zero intra-corpus
+dependencies, no Flocq, no classical reals. Useful to any project doing
+formal GIS / spatial-relation reasoning or robust-predicate overflow analysis.
+
+Provenance: github.com/MerkatorBV/NetTopologySuite.Proofs (assembled via
+the package MANIFEST).
+"""
+maintainer: "Jeroen Bloemscheer <jeroen.bloemscheer@merkator.com>"
+authors: ["NetTopologySuite.Proofs contributors"]
+license: "BSD-3-Clause"
+homepage: "https://github.com/MerkatorBV/NetTopologySuite.Proofs"
+bug-reports: "https://github.com/MerkatorBV/NetTopologySuite.Proofs/issues"
+dev-repo: "git+https://github.com/MerkatorBV/NetTopologySuite.Proofs.git"
+
+depends: [
+  # Exactly the versions built and rechecked by .github/workflows/package-matrix.yml.
+  (("rocq-core" {>= "9.0" & < "9.4~"} & "rocq-stdlib") |
+    "coq" {>= "8.15" & < "8.21~"})
+]
+
+build: [
+  [make "-j%{jobs}%"]
+]
+install: [
+  [make "install"]
+]
+
+tags: [
+  "category:Computer Science/Data Types and Data Structures"
+  "keyword:DE-9IM"
+  "keyword:spatial relations"
+  "keyword:GIS"
+  "keyword:intersection matrix"
+  "keyword:orientation determinant"
+  "logpath:NTS.Proofs"
+  "date:2026-12-31"
+]
+
+url {
+  src:
+    "https://github.com/MerkatorBV/NetTopologySuite.Proofs/releases/download/rocq-spatial-algebra-v0.1.1/rocq-spatial-algebra.tar.gz"
+  checksum: [
+    "sha512=a130a6115654a6a818b15efec5e4ab9dfb23c8bdc8dea951aba513930783c18ec872d8c43e3acc079fdc402b1111f9d4883be776fb07dfa23f96be2d1f85a780"
+  ]
+}
