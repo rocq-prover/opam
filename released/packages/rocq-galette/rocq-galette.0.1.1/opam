@@ -42,9 +42,9 @@ tags: [
 ]
 url {
   src:
-    "https://github.com/flamingoponderado/galette/archive/refs/tags/v0.1.0.tar.gz"
+    "https://github.com/flamingoponderado/galette/archive/refs/tags/v0.1.1.tar.gz"
   checksum: [
-    "sha256=433d5ce21b814ad33e957302271d68cf173f17764046d2a50ce02ad14c781cea"
-    "sha512=670d90db2f7ffcd71662a3f1f5739445bc9fef350167165bb3b6b0bd61d1b69a52273002e0a7df25832bb98f9beed48beeecbcfc9b0bae80ad97dc2a0dee3985"
+    "sha256=33cd5b6672047e925acd0a7c0f11a574338bc953a76d40496507d5c65a758672"
+    "sha512=606f560a8b99e974e305f8bbdcc47240add8ccdd01febd7ede88de8fcff1d582aa2ff39c031cbfd58a7e89fc60035f57e6e962b7d453511d69afa8112a2bd1f2"
   ]
 }
