@@ -16,7 +16,7 @@ function; extraction, Zarith and the OCaml compiler are trusted."""
 maintainer: "Flamingo Ponderado - Unipessoal LDA <hello@flamingoponderado.com>"
 authors: ["CakeML contributors" "HOL4 contributors" "Galette contributors"]
 license: "BSD-3-Clause"
-homepage: "https://github.com/flamingoponderado/galette"
+homepage: "https://galette-lang.dev/"
 bug-reports: "https://github.com/flamingoponderado/galette/issues"
 doc: "https://github.com/flamingoponderado/galette#readme"
 dev-repo: "git+https://github.com/flamingoponderado/galette.git"
