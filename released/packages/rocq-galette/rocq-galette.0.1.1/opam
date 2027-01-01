@@ -1,0 +1,50 @@
+opam-version: "2.0"
+synopsis: "Rocq port of the CakeML Pancake compiler and its correctness theorems (RISC-V, ARMv8 and x86-64)"
+description: """
+Galette is a Rocq port of the Pancake compiler and its correctness theorems
+from CakeML and HOL4. Pancake is a low-level systems language that shares
+CakeML's verified backend. The package contains the compiler as a Rocq
+function, its semantics, and the proof that, under stated assumptions,
+compiled programs behave as their source on HOL's L3 models of RISC-V, ARMv8
+(AArch64) and x86-64. docs/SOUNDNESS.md in the repository lists the
+assumptions.
+
+The package installs the Rocq theories and the command `galette`, the compiler
+extracted to OCaml. It takes the arguments of CakeML's `cake --pancake`, reads
+Pancake source on stdin and writes assembly. The theorems are about the Rocq
+function; extraction, Zarith and the OCaml compiler are trusted."""
+maintainer: "Flamingo Ponderado - Unipessoal LDA <hello@flamingoponderado.com>"
+authors: ["CakeML contributors" "HOL4 contributors" "Galette contributors"]
+license: "BSD-3-Clause"
+homepage: "https://galette-lang.dev/"
+bug-reports: "https://github.com/flamingoponderado/galette/issues"
+doc: "https://github.com/flamingoponderado/galette#readme"
+dev-repo: "git+https://github.com/flamingoponderado/galette.git"
+depends: [
+  "ocaml" {>= "4.14"}
+  "dune" {>= "3.24"}
+  "rocq-core" {>= "9.3.0" & < "9.4~"}
+  "rocq-stdlib"
+  "zarith"
+]
+build: [
+  ["dune" "build" "-p" name "-j" jobs]
+]
+tags: [
+  "logpath:Galette"
+  "keyword:CakeML"
+  "keyword:Pancake"
+  "keyword:RISC-V"
+  "keyword:ARMv8"
+  "keyword:x86-64"
+  "keyword:compiler verification"
+  "date:2027-01-01"
+]
+url {
+  src:
+    "https://github.com/flamingoponderado/galette/archive/refs/tags/v0.1.1.tar.gz"
+  checksum: [
+    "sha256=33cd5b6672047e925acd0a7c0f11a574338bc953a76d40496507d5c65a758672"
+    "sha512=606f560a8b99e974e305f8bbdcc47240add8ccdd01febd7ede88de8fcff1d582aa2ff39c031cbfd58a7e89fc60035f57e6e962b7d453511d69afa8112a2bd1f2"
+  ]
+}
